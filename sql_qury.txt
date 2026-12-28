@@ -1,0 +1,117 @@
+1. tbl_reeladd Table
+
+CREATE TABLE `tbl_reeladd` (
+    `idtbl_reeladd` INT AUTO_INCREMENT PRIMARY KEY,
+    `tbl_grn_idtbl_grn` INT NOT NULL,
+    `tbl_grndetail_idtbl_grndetail` INT NOT NULL,
+    `tbl_row_material_idtbl_row_material` INT NOT NULL,
+    `total_qty` DECIMAL(10,2) NOT NULL,
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+2. tbl_reeladd_details Table
+
+CREATE TABLE `tbl_reeladd_details` (
+    `idtbl_reeladd_details` INT AUTO_INCREMENT PRIMARY KEY,
+    `tbl_reeladd_idtbl_reeladd` INT NOT NULL,
+    `reel_no` VARCHAR(100) NOT NULL,
+    `qty` DECIMAL(10,2) NOT NULL,
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (`tbl_reeladd_idtbl_reeladd`) REFERENCES `tbl_reeladd`(`idtbl_reeladd`)
+);
+
+menu updated
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('25', 'reelgrn', '1');
+
+cerate item price table
+CREATE TABLE `tbl_item_prices` (
+  `idtbl_item_prices` int(11) NOT NULL AUTO_INCREMENT,
+  `date` date NOT NULL,
+  `tbl_customer_idtbl_customer` int(11) NOT NULL,
+  `tbl_items_idtbl_items` int(11) NOT NULL,
+  `price` decimal(10,2) NOT NULL,
+  `sample_no` varchar(100) DEFAULT NULL,
+  `comments` text DEFAULT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT 0 COMMENT '0-inactive, 1-active, 2-deactivated, 3-deleted',
+  `insertdatetime` datetime NOT NULL,
+  `updatedatetime` datetime DEFAULT NULL,
+  `tbl_user_idtbl_user` int(11) NOT NULL,
+  PRIMARY KEY (`idtbl_item_prices`),
+  CONSTRAINT `fk_item_prices_items` 
+    FOREIGN KEY (`tbl_items_idtbl_items`)
+    REFERENCES `tbl_mainitems` (`idtbl_mainitems`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+ update the tbl_customerinquiry_detail table
+
+ALTER TABLE `tbl_customerinquiry_detail` 
+ADD COLUMN `have_die_cut` TINYINT(1) NULL DEFAULT 0 AFTER `tbl_user_idtbl_user`,
+ADD COLUMN `have_print` TINYINT(1) NULL DEFAULT 0 AFTER `have_die_cut`,
+ADD COLUMN `dimensions_type` VARCHAR(45) NULL AFTER `have_print`,
+ADD COLUMN `length` DECIMAL(10,2) NULL DEFAULT 0 AFTER `dimensions_type`,
+ADD COLUMN `width` DECIMAL(10,2) NULL DEFAULT 0 AFTER `length`,
+ADD COLUMN `height` DECIMAL(10,2) NULL DEFAULT 0 AFTER `width`,
+ADD COLUMN `tbl_cartontype_idtbl_cartontype` INT NULL DEFAULT 0 AFTER `height`;
+
+
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('26', 'Itemprice', '1');
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('27', 'approved_inquiries', '1');
+
+
+
+//add balance qry
+ALTER TABLE `tbl_reeladd_details` ADD COLUMN `balance_qty` DECIMAL(10,2) NOT NULL AFTER `qty`;
+
+
+//tbl_customer_delivery_address
+CREATE TABLE `tbl_customer_delivery_address` (
+  `idtbl_customer_delivery_address` int(11) NOT NULL AUTO_INCREMENT,
+  `tbl_customer_idtbl_customer` int(11) NOT NULL,
+  `address_line1` varchar(255) NOT NULL,
+  `address_line2` varchar(255) NOT NULL,
+  `city` varchar(100) NOT NULL,
+  `state` varchar(100) NOT NULL,
+  `remark` varchar(255) DEFAULT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT 1,
+  `insertdatetime` datetime NOT NULL,
+  `updatedatetime` datetime DEFAULT NULL,
+  `tbl_user_idtbl_user` int(11) DEFAULT NULL,
+  PRIMARY KEY (`idtbl_customer_delivery_address`),
+  KEY `fk_customer_delivery_address` (`tbl_customer_idtbl_customer`),
+  CONSTRAINT `fk_customer_delivery_address` FOREIGN KEY (`tbl_customer_idtbl_customer`) REFERENCES `tbl_customer` (`idtbl_customer`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+ALTER TABLE `tbl_grn` 
+ADD COLUMN `ponumber` VARCHAR(50) NULL AFTER `tbl_user_idtbl_user`;
+
+Structured API Response Pattern
+
+CREATE TABLE `tbl_color` (
+  `idtbl_color` int(11) NOT NULL AUTO_INCREMENT,
+  `colorname` varchar(100) NOT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT 1 COMMENT '1=Active, 2=Inactive, 3=Deleted',
+  `insertdatetime` datetime NOT NULL,
+  `updatedatetime` datetime DEFAULT NULL,
+  `tbl_user_idtbl_user` int(11) NOT NULL,
+  PRIMARY KEY (`idtbl_color`)
+);
+
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('28', 'colors', '1');
+ALTER TABLE tbl_customerinquiry_detail ADD COLUMN measurement_type INT(1) DEFAULT 1 COMMENT '1=Inch, 2=Centimeter';
+
+
+2025/9/8
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('48', 'Purchaseorderstatus', '1');
+
+
+ALTER TABLE tbl_porder_detail 
+ADD received_qty INT DEFAULT 0 AFTER qty;
+
+2025/9/10
+
+ALTER TABLE tbl_grn ADD COLUMN approval_status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending';
+

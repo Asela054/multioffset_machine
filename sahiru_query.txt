@@ -1,0 +1,1 @@
+ALTER TABLE `tbl_job_order_update` ADD `print_details` VARCHAR(255) NULL DEFAULT NULL AFTER `liner`; 

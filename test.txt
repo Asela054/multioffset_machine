@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Order Form</title>
+    <style>
+        @page {
+            margin: 0.5in;
+            size: A4;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            line-height: 1.2;
+            color: #000;
+            margin: 0;
+            padding: 10px;
+        }
+        
+        .main-container {
+            width: 100%;
+            border: 2px solid #000;
+        }
+        
+        .header-row {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .header-row td {
+            border: 1px solid #000;
+            padding: 5px;
+            vertical-align: top;
+        }
+        
+        .header-left {
+            width: 15%;
+            height: 60px;
+        }
+        
+        .header-center {
+            width: 70%;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .header-right {
+            width: 15%;
+        }
+        
+        .job-orders-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #d32f2f;
+            margin: 0;
+        }
+        
+        .main-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9px;
+        }
+        
+        .main-table td {
+            border: 1px solid #000;
+            padding: 3px;
+            vertical-align: top;
+        }
+        
+        .label {
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .input-line {
+            border-bottom: 1px solid #000;
+            min-height: 12px;
+            display: inline-block;
+            min-width: 100px;
+        }
+        
+        .delivery-section {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2px;
+        }
+        
+        .delivery-section td {
+            border: 1px solid #000;
+            padding: 4px;
+            font-size: 9px;
+        }
+        
+        .auth-section {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+        }
+        
+        .auth-section td {
+            border: 1px solid #000;
+            padding: 15px;
+            text-align: center;
+            font-size: 9px;
+            height: 30px;
+        }
+        
+        .confirmation-box {
+            width: 100%;
+            border: 2px solid #000;
+            margin-top: 10px;
+            text-align: center;
+            padding: 8px;
+            font-weight: bold;
+        }
+        
+        .po-section {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+        }
+        
+        .po-section td {
+            border: 1px solid #000;
+            padding: 4px;
+            font-size: 9px;
+        }
+        
+        .delivery-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+        }
+        
+        .delivery-table th,
+        .delivery-table td {
+            border: 1px solid #000;
+            padding: 4px;
+            text-align: center;
+            font-size: 8px;
+        }
+        
+        .delivery-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+        
+        .delivery-table td {
+            height: 20px;
+        }
+        
+        .footer-section {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .footer-section td {
+            border: 1px solid #000;
+            padding: 4px;
+            font-size: 9px;
+            vertical-align: top;
+        }
+        
+        .notes-section {
+            width: 100%;
+            border: 1px solid #000;
+            margin-top: 5px;
+            padding: 5px;
+            min-height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header Section -->
+        <table class="header-row">
+            <tr>
+                <td class="header-left"></td>
+                <td class="header-center">
+                    <h1 class="job-orders-title">JOB ORDERS</h1>
+                </td>
+                <td class="header-right"></td>
+            </tr>
+        </table>
+        
+        <!-- Main Content Table -->
+        <table class="main-table">
+            <tr>
+                <td style="width: 8%;"><span class="label">Customer:</span></td>
+                <td style="width: 42%;">GIGA FOODS (Pvt) Ltd</td>
+                <td style="width: 25%;"></td>
+                <td style="width: 8%;"><span class="label">Date:</span></td>
+                <td style="width: 17%;">26/09/2024</td>
+            </tr>
+            <tr>
+                <td rowspan="4" style="vertical-align: top;"><span class="label">Size:</span></td>
+                <td>34 X 28 X 6 CM/EXTERNAL</td>
+                <td rowspan="4" style="vertical-align: top;"></td>
+                <td><span class="label">QTY:</span></td>
+                <td>500+50</td>
+            </tr>
+            <tr>
+                <td>33.6 x 27.6 x 5.6 CM/INTERNAL</td>
+                <td><span class="label">PLY:</span></td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td><span class="label">Sheet Size 1:</span> S3 - OFF SET 83.5 X 78.2 CM</td>
+                <td><span class="label">Sheet Qty:</span></td>
+                <td>SET</td>
+            </tr>
+            <tr>
+                <td><span class="label">Sheet Size 2:</span></td>
+                <td><span class="label">Sf Qty:</span></td>
+                <td>350</td>
+            </tr>
+            <tr>
+                <td><span class="label">Sheet Size 3:</span></td>
+                <td></td>
+                <td><span class="label">Cutter Size 1:</span> 30 4/3"</td>
+                <td><span class="label">No. of Boards:</span></td>
+                <td>520</td>
+            </tr>
+            <tr>
+                <td><span class="label">GSM:</span></td>
+                <td>OFF SET*140*140</td>
+                <td><span class="label">Cutter Size 2:</span></td>
+                <td><span class="label">No of Dies/Sheet:</span></td>
+                <td>32</td>
+            </tr>
+            <tr>
+                <td><span class="label">Type:</span></td>
+                <td>OFF SET/TL/TL</td>
+                <td><span class="label">Cutter Size 3:</span></td>
+                <td><span class="label">Paper:</span></td>
+                <td>B</td>
+            </tr>
+            <tr>
+                <td><span class="label">Brand:</span></td>
+                <td>BRIYANI BOX - N</td>
+                <td></td>
+                <td><span class="label">No:</span></td>
+                <td>32</td>
+            </tr>
+            <tr>
+                <td><span class="label">Other:</span></td>
+                <td>BROWN</td>
+                <td></td>
+                <td><span class="label">Joint Flap:</span></td>
+                <td>5</td>
+            </tr>
+            <tr>
+                <td><span class="label">No's Partitions 1:</span></td>
+                <td></td>
+                <td><span class="label">Print Details:</span> OFF SET -DIE</td>
+                <td><span class="label">Colours 1:</span></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><span class="label">No's Partitions 2:</span></td>
+                <td></td>
+                <td></td>
+                <td><span class="label">Colours 2:</span></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><span class="label">Dividers:</span></td>
+                <td></td>
+                <td></td>
+                <td><span class="label">Colours 3:</span></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><span class="label">Top/Bottom:</span></td>
+                <td></td>
+                <td></td>
+                <td><span class="label">No Of Colours:</span></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><span class="label">Carton Size (cm):</span></td>
+                <td>DIE CUT</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><span class="label">Creasing 1(cm):</span></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><span class="label">Creasing 2(cm):</span></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><span class="label">Cutter Size(mm)-1:</span></td>
+                <td>PLEASE CHECK THE OFF SET SIZE</td>
+                <td><span class="label">Allowance:</span> 3 Ply</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><span class="label">Cutter Size(mm)-2:</span></td>
+                <td></td>
+                <td><span class="label">Allowance:</span> 5 Ply</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td><span class="label">Cutter Size(mm)-3:</span></td>
+                <td></td>
+                <td><span class="label">Allowance:</span> 7 Ply</td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table>
+        
+        <!-- Delivery Details Section -->
+        <table class="delivery-section">
+            <tr>
+                <td style="width: 15%;"><span class="label">Delivery Details</span></td>
+                <td style="width: 85%;"></td>
+            </tr>
+            <tr>
+                <td><span class="label">Expected Date:</span></td>
+                <td><span class="label">Qty:</span> 500 <span style="margin-left: 100px;"><span class="label">Delivery Address:</span></span></td>
+            </tr>
+            <tr>
+                <td>1/10/2024</td>
+                <td>Main Store, No 57. D.S Fonseka Road, Colombo 5.</td>
+            </tr>
+        </table>
+        
+        <!-- Authorization Section -->
+        <table class="auth-section">
+            <tr>
+                <td style="width: 25%;"><span class="label">Prepared By</span></td>
+                <td style="width: 25%;"><span class="label">Checked By</span></td>
+                <td style="width: 25%;"><span class="label">Authorized By</span></td>
+                <td style="width: 25%;"><span class="label">Confirmed By</span></td>
+            </tr>
+        </table>
+        
+        <!-- Confirmation Box -->
+        <div class="confirmation-box">
+            CONFIRMATION OF FINISH GOODS
+        </div>
+        
+        <!-- PO Section -->
+        <table class="po-section">
+            <tr>
+                <td style="width: 15%;"><span class="label">PO No:</span></td>
+                <td style="width: 35%;">PO/2029/2024/05/0237</td>
+                <td style="width: 15%;"><span class="label">No:</span></td>
+                <td style="width: 15%;">7038</td>
+                <td style="width: 10%;"><span class="label">Item:</span></td>
+                <td style="width: 10%;">BRIYANI BOX - N</td>
+            </tr>
+        </table>
+        
+        <!-- Delivery Table -->
+        <table class="delivery-table">
+            <thead>
+                <tr>
+                    <th style="width: 12%;">Date</th>
+                    <th style="width: 25%;">Delivery Address</th>
+                    <th style="width: 12%;">Qty Produced</th>
+                    <th style="width: 12%;">Weight (Kg)</th>
+                    <th style="width: 12%;">Qty Delivered</th>
+                    <th style="width: 12%;">ADD No.</th>
+                    <th style="width: 15%;">Signature</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            </tbody>
+        </table>
+        
+        <!-- Footer Section -->
+        <table class="footer-section">
+            <tr>
+                <td style="width: 33%;"><span class="label">Name of the Driver:</span><br><br><span class="label">Delivery Vehicle No:</span></td>
+                <td style="width: 33%;"><span class="label">Date Of Issue:</span><br><br>26/08/2024</td>
+                <td style="width: 17%;"><span class="label">Revision No:</span><br><br>3</td>
+                <td style="width: 17%;"><span class="label">File:</span><br><br>C</td>
+            </tr>
+        </table>
+        
+        <!-- Notes Section -->
+        <div class="notes-section">
+            Note: off set order
+        </div>
+    </div>
+</body>
+</html>

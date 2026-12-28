@@ -1,0 +1,408 @@
+1. tbl_customer_porder table
+
+    CREATE TABLE `tbl_customer_porder` (
+      `idtbl_customer_porder` INT AUTO_INCREMENT PRIMARY KEY,
+      `podate` DATE NOT NULL,
+      `total_qty` INT DEFAULT 0,
+      `total_price` DECIMAL(10,2) DEFAULT 0.00,
+      `status` TINYINT(1) DEFAULT 1,
+      `confirmedstatus` TINYINT(1) DEFAULT 0,
+      `insertdatetime` DATETIME,
+      `updatedatetime` DATETIME DEFAULT NULL,
+      `remarks` TEXT,
+      `tbl_user_idtbl_user` INT NOT NULL,
+      `tbl_customer_idtbl_customer` INT NOT NULL,
+
+      FOREIGN KEY (`tbl_user_idtbl_user`) REFERENCES `tbl_user` (`idtbl_user`) ON DELETE CASCADE,
+      FOREIGN KEY (`tbl_customer_idtbl_customer`) REFERENCES `tbl_customer` (`idtbl_customer`) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+2. tbl_customer_porder_detail table
+
+    CREATE TABLE `tbl_customer_porder_detail` (
+      `idtbl_customer_porder_detail` INT AUTO_INCREMENT PRIMARY KEY,
+      `qty` INT NOT NULL,
+      `unitprice` DECIMAL(10,2) DEFAULT 0.00,
+      `delivery_address` TEXT,
+      `tbl_mainitems_idtbl_mainitems` INT NOT NULL,
+      `tbl_customer_porder_idtbl_customer_porder` INT NOT NULL,
+
+      FOREIGN KEY (`tbl_mainitems_idtbl_mainitems`) REFERENCES `tbl_mainitems` (`idtbl_mainitems`) ON DELETE CASCADE,
+      FOREIGN KEY (`tbl_customer_porder_idtbl_customer_porder`) REFERENCES `tbl_customer_porder` (`idtbl_customer_porder`) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+
+3. Add menu item to the menu list
+
+    INSERT INTO `tbl_menu_list` (`idtbl_menu_list`, `menu`, `status`) 
+    VALUES (30, 'Customer Purchase Order', 1);
+
+
+
+v-5 added
+
+1. Add menu item to the menu list
+
+    INSERT INTO `tbl_menu_list` (`idtbl_menu_list`, `menu`, `status`) 
+    VALUES (49, 'GSMcalculation', 1);
+
+2. Add packet_pieces and master_packets coloum to tbl_mainitem_profile table
+
+  ALTER TABLE tbl_mainitem_profile 
+  ADD COLUMN packet_pieces INT DEFAULT 0 AFTER joint_flap,
+  ADD COLUMN master_packets INT DEFAULT 0 AFTER packet_pieces;
+
+
+  v-6 added (malingas added)
+
+    ALTER TABLE `tbl_stock_transfer_details`
+    ADD COLUMN `status` TINYINT(1) NULL AFTER `created_at`;
+
+
+    ALTER TABLE `tbl_stock_transfer`
+    ADD COLUMN `status` TINYINT(4) NULL DEFAULT 2 COMMENT '0=rejected, 1=approved, 2=pending' AFTER `created_at`,
+    ADD COLUMN `approved_by` INT(11) NULL AFTER `status`,
+    ADD COLUMN `approved_at` DATETIME NULL AFTER `approved_by`;
+
+
+    ALTER TABLE `tbl_material_issue_header`
+    ADD COLUMN `status` TINYINT(1) NOT NULL DEFAULT 2 COMMENT '0=Rejected,1=Approved,2=Pending' AFTER `tbl_user_idtbl_user`,
+    ADD COLUMN `approved_date` DATETIME NULL AFTER `status`,
+    ADD COLUMN `approved_by` INT(11) NULL AFTER `approved_date`;
+
+
+
+
+
+v-8 new added(malingas added)
+
+  ALTER TABLE tbl_porder_detail 
+  MODIFY received_qty DECIMAL(10,2) NOT NULL DEFAULT 0;
+
+
+
+  CREATE TABLE tbl_grn_over_received (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    grn_id INT NOT NULL,
+    po_number VARCHAR(50) NOT NULL,
+    material_id INT NOT NULL,
+    material_name VARCHAR(255) NOT NULL,
+    requested_qty DECIMAL(10,2) NOT NULL,
+    received_qty DECIMAL(10,2) NOT NULL,
+    additional_qty DECIMAL(10,2) NOT NULL,
+    unit_price DECIMAL(10,2) NOT NULL,
+    total_price DECIMAL(10,2) NOT NULL,
+    over_receive_date DATE NOT NULL,
+    warehouse_location INT NOT NULL,
+    batch_number VARCHAR(100),
+    status TINYINT DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (grn_id) REFERENCES tbl_grn(idtbl_grn),
+    FOREIGN KEY (material_id) REFERENCES tbl_row_material(idtbl_row_material),
+    FOREIGN KEY (warehouse_location) REFERENCES tbl_location(idtbl_location)
+);
+
+
+new
+
+
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('50', 'ReturnMaterialcpo', '1');
+
+
+CREATE TABLE `tbl_batchstock` (
+  `idtbl_batchstock` INT AUTO_INCREMENT PRIMARY KEY,
+  `qty` DECIMAL(10,2) NOT NULL DEFAULT 0,
+  `balanceqty` DECIMAL(10,2) NOT NULL DEFAULT 0,
+  `batchnumber` VARCHAR(50) NOT NULL,
+  `status` TINYINT(1) NOT NULL DEFAULT 1,
+  `updatedatetime` DATETIME NOT NULL,
+  `tbl_user_idtbl_user` INT NOT NULL,
+  `tbl_row_material_idtbl_row_material` INT NOT NULL,
+  `warehouse_location_name` VARCHAR(100) NOT NULL,
+  FOREIGN KEY (`tbl_row_material_idtbl_row_material`) REFERENCES `tbl_row_material`(`idtbl_row_material`),
+  FOREIGN KEY (`tbl_user_idtbl_user`) REFERENCES `tbl_user`(`idtbl_user`)
+);
+
+CREATE TABLE tbl_return_material_header (
+    idtbl_return_material_header INT AUTO_INCREMENT PRIMARY KEY,
+    return_date DATETIME NOT NULL,
+    tbl_customer_porder_idtbl_customer_porder INT NOT NULL,
+    tbl_customer_porder_detail_id INT NOT NULL,
+    remarks TEXT,
+    tbl_user_idtbl_user INT NOT NULL,
+    status TINYINT DEFAULT 2 COMMENT '0=Rejected, 1=Approved, 2=Pending',
+    approved_date DATETIME NULL,
+    approved_by INT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (tbl_customer_porder_idtbl_customer_porder) REFERENCES tbl_customer_porder(idtbl_customer_porder),
+    FOREIGN KEY (tbl_customer_porder_detail_id) REFERENCES tbl_customer_porder_detail(idtbl_customer_porder_detail),
+    FOREIGN KEY (tbl_user_idtbl_user) REFERENCES tbl_user(idtbl_user)
+);
+
+CREATE TABLE tbl_return_material_detail (
+    idtbl_return_material_detail INT AUTO_INCREMENT PRIMARY KEY,
+    tbl_return_material_header_id INT NOT NULL,
+    tbl_row_material_id INT NOT NULL,
+    tbl_material_issue_detail_id INT NOT NULL,
+    batch_no VARCHAR(100),
+    reel_no VARCHAR(100) NULL,
+    return_qty DECIMAL(10,2) NOT NULL,
+    location VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (tbl_return_material_header_id) REFERENCES tbl_return_material_header(idtbl_return_material_header),
+    FOREIGN KEY (tbl_row_material_id) REFERENCES tbl_row_material(idtbl_row_material),
+    FOREIGN KEY (tbl_material_issue_detail_id) REFERENCES tbl_material_issue_detail(idtbl_material_issue_detail)
+);
+
+ALTER TABLE `tbl_material_issue_detail` 
+ADD COLUMN  `batch_no` VARCHAR(255) NULL DEFAULT NULL AFTER `reel_no`;
+
+
+ALTER TABLE `tbl_reeladd`
+ADD COLUMN `batch_number` VARCHAR(50) NOT NULL AFTER `tbl_row_material_idtbl_row_material`;
+
+
+ALTER TABLE `tbl_reel_transfers` 
+ADD COLUMN batch_no VARCHAR(100) NOT NULL DEFAULT '0' 
+AFTER reel_no;
+
+
+
+
+malinga new stock 
+
+-- Table for stock return headers
+CREATE TABLE `tbl_stock_return_header` (
+  `idtbl_stock_return_header` int(11) NOT NULL AUTO_INCREMENT,
+  `batch_number` varchar(100) NOT NULL,
+  `remarks` text,
+  `status` tinyint(1) DEFAULT '2' COMMENT '0=Rejected, 1=Approved, 2=Pending',
+  `created_by` int(11) DEFAULT NULL,
+  `approved_by` int(11) DEFAULT NULL,
+  `approved_date` datetime DEFAULT NULL,
+  `rejection_remarks` text,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`idtbl_stock_return_header`)
+);
+
+-- Table for stock return details
+CREATE TABLE `tbl_stock_return_detail` (
+  `idtbl_stock_return_detail` int(11) NOT NULL AUTO_INCREMENT,
+  `tbl_stock_return_header_id` int(11) NOT NULL,
+  `tbl_row_material_id` int(11) NOT NULL,
+  `batch_number` varchar(100) NOT NULL,
+  `reel_no` varchar(100) DEFAULT NULL,
+  `return_qty` decimal(10,2) NOT NULL,
+  `location` varchar(255) NOT NULL,
+  `available_qty` decimal(10,2) NOT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`idtbl_stock_return_detail`),
+  KEY `tbl_stock_return_header_id` (`tbl_stock_return_header_id`),
+  CONSTRAINT `tbl_stock_return_detail_ibfk_1` FOREIGN KEY (`tbl_stock_return_header_id`) REFERENCES `tbl_stock_return_header` (`idtbl_stock_return_header`) ON DELETE CASCADE
+);
+
+
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('51', 'StockMaterialReturn', '1');
+
+
+-------------------------------------------------------------new merge parts------------------------------------------------------------------
+
+
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('52', 'Completedorder', '1');
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('53', 'FinishGoods', '1');
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('54', 'Damagetypes', '1');
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('55', 'ApprovedCustomerOrders', '1');
+
+
+
+
+---- Create completed orders table-----
+CREATE TABLE `tbl_completed_orders` (
+  `idtbl_completed_orders` INT(11) NOT NULL AUTO_INCREMENT,
+  `tbl_machine_allocation_idtbl_machine_allocation` INT(11) NOT NULL,
+  `tbl_order_idtbl_order` INT(11) NOT NULL,
+  `tbl_cost_items_idtbl_cost_items` INT(11) NOT NULL,
+  `total_allocated_qty` INT(11) NOT NULL,
+  `total_completed_qty` INT(11) NOT NULL,
+  `total_wastage_qty` INT(11) NOT NULL,
+  `completion_date` DATE NOT NULL,
+  `completed_by` INT(11) NOT NULL,
+  `insertdatetime` DATETIME NOT NULL,
+  `updatedatetime` DATETIME DEFAULT NULL,
+  `status` INT(11) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`idtbl_completed_orders`),
+  KEY `tbl_machine_allocation_idtbl_machine_allocation` (`tbl_machine_allocation_idtbl_machine_allocation`),
+  KEY `tbl_order_idtbl_order` (`tbl_order_idtbl_order`),
+  KEY `tbl_cost_items_idtbl_cost_items` (`tbl_cost_items_idtbl_cost_items`),
+  KEY `completion_date` (`completion_date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+
+
+---- Create stock finishgoods table-----
+CREATE TABLE `tbl_stock_finishgoods` (
+  `idtbl_stock_finishgoods` INT(11) NOT NULL AUTO_INCREMENT,
+  `tbl_completed_order_id` INT(11) NOT NULL,
+  `tbl_item_id` INT(11) NOT NULL,
+  `tbl_location_id` INT(11) NOT NULL,
+  `transfer_qty` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `total_transferred_qty` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `transfer_date` DATE NOT NULL,
+  `transfer_datetime` DATETIME NOT NULL,
+  `transferred_by` INT(11) NOT NULL,
+  `remarks` TEXT NULL,
+  `status` INT(11) NOT NULL DEFAULT 1,
+  `insertdatetime` DATETIME NOT NULL,
+  `updateuser` INT(11) NULL,
+  `updatedatetime` DATETIME NULL,
+  PRIMARY KEY (`idtbl_stock_finishgoods`),
+  INDEX `fk_stock_completed_order_idx` (`tbl_completed_order_id`),
+  INDEX `fk_stock_item_idx` (`tbl_item_id`),
+  INDEX `fk_stock_location_idx` (`tbl_location_id`),
+  INDEX `fk_stock_user_idx` (`transferred_by`),
+  CONSTRAINT `fk_stock_completed_order` FOREIGN KEY (`tbl_completed_order_id`) 
+    REFERENCES `tbl_completed_orders` (`idtbl_completed_orders`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  CONSTRAINT `fk_stock_item` FOREIGN KEY (`tbl_item_id`) 
+    REFERENCES `tbl_mainitems` (`idtbl_mainitems`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  CONSTRAINT `fk_stock_location` FOREIGN KEY (`tbl_location_id`) 
+    REFERENCES `tbl_location` (`idtbl_location`) ON DELETE NO ACTION ON UPDATE NO ACTION,
+  CONSTRAINT `fk_stock_user` FOREIGN KEY (`transferred_by`) 
+    REFERENCES `tbl_user` (`idtbl_user`) ON DELETE NO ACTION ON UPDATE NO ACTION
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+
+-----add column machin alocation table ---------
+ALTER TABLE `tbl_machine_allocation` ADD COLUMN `tbl_machine_idtbl_machine_out` INT NULL AFTER `tbl_machine_idtbl_machine`;
+
+
+
+--------create table damage type-------
+  CREATE TABLE `tbl_damage_type` (
+    `idtbl_damage_type` int(11) NOT NULL AUTO_INCREMENT,
+    `damage_type` varchar(100) NOT NULL,
+    `description` text DEFAULT NULL,
+    `status` int(11) NOT NULL DEFAULT 1 COMMENT '1=Active, 2=Inactive, 3=Deleted',
+    `insertdatetime` datetime DEFAULT NULL,
+    `updatedatetime` datetime DEFAULT NULL,
+    `tbl_user_idtbl_user` int(11) DEFAULT NULL,
+    PRIMARY KEY (`idtbl_damage_type`)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+
+
+------- Add new columns to your existing tbl_machine_allocation_details table
+  ALTER TABLE tbl_machine_allocation_details 
+  ADD COLUMN record_type VARCHAR(20) DEFAULT NULL COMMENT 'completed or rejected',
+  ADD COLUMN entry_date DATE DEFAULT NULL,
+  ADD COLUMN insertdatetime DATETIME DEFAULT NULL,
+  ADD COLUMN updatedatetime DATETIME DEFAULT NULL;
+
+-----Create an index for better performance------
+  CREATE INDEX idx_allocation_entry_date ON tbl_machine_allocation_details (tbl_machine_allocation_idtbl_machine_allocation, entry_date);
+  CREATE INDEX idx_record_type ON tbl_machine_allocation_details (record_type);
+  CREATE INDEX idx_damage_type ON tbl_machine_allocation_details (tbl_reject_item_reason_id_rejected_item_reason);
+
+
+--------table column add for tbl_customer_porder table-------
+  ALTER TABLE `tbl_customer_porder` 
+  ADD COLUMN `tbl_customerinquiry_idtbl_customerinquiry` INT NULL AFTER `tbl_customer_idtbl_customer`,
+  ADD CONSTRAINT `fk_porder_inquiry`
+  FOREIGN KEY (`tbl_customerinquiry_idtbl_customerinquiry`)
+  REFERENCES `tbl_customerinquiry` (`idtbl_customerinquiry`)
+  ON DELETE SET NULL
+  ON UPDATE CASCADE;
+
+
+ ----add a completedstatus field to tbl_customer_porder table-----
+  ALTER TABLE tbl_customer_porder ADD COLUMN completedstatus INT DEFAULT 0 AFTER confirmedstatus;
+
+
+
+
+  -- Add approval columns to tbl_stock_finishgoods table
+ALTER TABLE `tbl_stock_finishgoods`
+ADD COLUMN `approval_status` ENUM('pending', 'approved', 'rejected') DEFAULT 'pending' AFTER `status`,
+ADD COLUMN `approved_by` INT NULL AFTER `approval_status`,
+ADD COLUMN `approval_datetime` DATETIME NULL AFTER `approved_by`,
+ADD COLUMN `approval_remarks` TEXT NULL AFTER `approval_datetime`,
+ADD COLUMN `rejection_remarks` TEXT NULL AFTER `approval_remarks`;
+
+-- Update existing records to be approved (maintain backward compatibility)
+UPDATE `tbl_stock_finishgoods` 
+SET `approval_status` = 'approved' 
+WHERE `status` = 1;
+
+UPDATE `tbl_stock_finishgoods` 
+SET `approval_status` = 'rejected' 
+WHERE `status` = 2;
+
+-- Add index for better performance
+ALTER TABLE `tbl_stock_finishgoods`
+ADD INDEX `idx_approval_status` (`approval_status`),
+ADD INDEX `idx_status_approval` (`status`, `approval_status`);
+
+
+
+
+
+-- Main PO table
+CREATE TABLE `tbl_customer_porder_main` (
+    `idtbl_customer_porder_main` INT(11) NOT NULL AUTO_INCREMENT,
+    `podate` DATE NOT NULL,
+    `total_qty` DECIMAL(10,2) DEFAULT 0,
+    `total_price` DECIMAL(15,2) DEFAULT 0,
+    `status` TINYINT(1) DEFAULT 1,
+    `confirmedstatus` TINYINT(1) DEFAULT 0,
+    `insertdatetime` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `updatedatetime` DATETIME DEFAULT NULL,
+    `tbl_user_idtbl_user` INT(11) DEFAULT NULL,
+    `remarks` TEXT,
+    `tbl_customer_idtbl_customer` INT(11) NOT NULL,
+    `tbl_customerinquiry_idtbl_customerinquiry` INT(11) DEFAULT NULL,
+    PRIMARY KEY (`idtbl_customer_porder_main`),
+    KEY `tbl_customer_idtbl_customer` (`tbl_customer_idtbl_customer`),
+    KEY `tbl_customerinquiry_idtbl_customerinquiry` (`tbl_customerinquiry_idtbl_customerinquiry`),
+    KEY `tbl_user_idtbl_user` (`tbl_user_idtbl_user`),
+    KEY `confirmedstatus` (`confirmedstatus`),
+    KEY `status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+-- PO Details table
+CREATE TABLE `tbl_customer_porder_detail_main` (
+    `idtbl_customer_porder_detail_main` INT(11) NOT NULL AUTO_INCREMENT,
+    `qty` DECIMAL(10,2) NOT NULL,
+    `tbl_mainitems_idtbl_mainitems` INT(11) NOT NULL,
+    `unitprice` DECIMAL(15,2) NOT NULL,
+    `delivery_address` TEXT,
+    `tbl_customer_porder_main_idtbl_customer_porder_main` INT(11) NOT NULL,
+    PRIMARY KEY (`idtbl_customer_porder_detail_main`),
+    KEY `tbl_mainitems_idtbl_mainitems` (`tbl_mainitems_idtbl_mainitems`),
+    KEY `tbl_customer_porder_main_idtbl_customer_porder_main` (`tbl_customer_porder_main_idtbl_customer_porder_main`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+
+------menu list table-------
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('56', 'Customerpordermain', '1');
+INSERT INTO tbl_menu_list (idtbl_menu_list, menu, status) VALUES ('57', 'ApprovedCustomerOrdersmain', '1');
+
+
+ALTER TABLE `tbl_customer_porder` 
+ADD COLUMN `tbl_customer_porder_main_idtbl_customer_porder_main` INT(11) NULL AFTER `tbl_customer_idtbl_customer`;
+
+
+----Add completestatus column-----
+ALTER TABLE `tbl_customer_porder_main` 
+ADD COLUMN IF NOT EXISTS `confirmedstatus` TINYINT(1) DEFAULT 0 COMMENT '0=Pending, 1=Approved/Confirmed, 2=Completed'
+AFTER `status`;
+
+----Add completestatus column-----
+ALTER TABLE tbl_customerinquiry 
+ADD COLUMN completestatus TINYINT(1) DEFAULT 0,
+ADD COLUMN completed_date DATETIME NULL;
