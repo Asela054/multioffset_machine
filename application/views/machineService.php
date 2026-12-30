@@ -644,5 +644,4 @@ include "include/topnavbar.php";
 		return confirm("Are you sure? You are about to complete this manually!");
 	}
 </script>
-
 <?php include "include/footer.php"; ?>

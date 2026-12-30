@@ -488,5 +488,4 @@ class AllocatedMachineInfo extends CI_Model{
             ]);
         }
     }
-
 }
