@@ -8,7 +8,7 @@ $intro  = 'Keep every machine allocated, serviced and repaired from one place.';
 $points = array('Machine allocation', 'Service calendar', 'Repair requests');
 ?>
 <div class="mo-login">
-    <section class="mo-hero">
+    <section class="mo-hero" style="--mo-art: url('<?php echo base_url() ?>images/machine-bg.svg')">
         <div class="mo-logo"><img src="<?php echo base_url() ?>images/book.jpg" alt="Multioffset Printers"></div>
         <h1><?php echo $portal ?></h1>
         <p><?php echo $intro ?></p>

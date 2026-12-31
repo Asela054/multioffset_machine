@@ -87,7 +87,7 @@ label.small { color: var(--mo-ink); margin-bottom: 4px; }
 .btn { border-radius: 8px; font-weight: 600; }
 .btn-primary { background: var(--mo-indigo); border-color: var(--mo-indigo); }
 .btn-primary:hover, .btn-primary:focus { background: #1a1f7a; border-color: #1a1f7a; }
-form #submitBtn { width: 100%; padding: 9px; }
+.col-3 form #submitBtn { width: 100%; padding: 9px; }
 .btnEdit.btn-primary { background: var(--mo-blue); border-color: var(--mo-blue); }
 .btn-success { background: #00a86b; border-color: #00a86b; }
 .btn-danger { background: #e5251b; border-color: #e5251b; }
@@ -194,3 +194,15 @@ body.sidenav-toggled .mo-collapse { left: 2px; transform: rotate(180deg); }
 .mo-avatar { width: 40px; min-width: 40px; height: 40px; flex: 0 0 40px; padding: 0; border-radius: 50% !important; line-height: 1; cursor: pointer; }
 .sidenav-footer .mo-avatar { cursor: default; }
 .mo-logout { flex: 0 0 auto; }
+
+/* ---------- System title ---------- */
+.mo-title { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 1.15rem; font-weight: 700; color: var(--mo-indigo); }
+@media (max-width: 991.98px) { .mo-title { display: none; } }
+
+/* ---------- Login background art ---------- */
+.mo-hero {
+  background: var(--mo-art, none) center / cover no-repeat,
+              radial-gradient(circle at 15% 90%, rgba(236,0,140,.25), transparent 45%),
+              radial-gradient(circle at 90% 8%, rgba(0,174,239,.3), transparent 45%),
+              linear-gradient(150deg, #23299b, #3a43ad);
+}
