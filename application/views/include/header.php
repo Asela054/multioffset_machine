@@ -36,6 +36,7 @@ function menucheck($arraymenu, $menuID)
     <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.24.1/feather.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link href="<?php echo base_url() ?>assets/css/style.css" rel="stylesheet" />
+    <link href="<?php echo base_url() ?>assets/css/mo-theme.css" rel="stylesheet" />
     <link href="<?php echo base_url() ?>assets/css/animate.css" rel="stylesheet" />
     <link href="<?php echo base_url() ?>assets/css/select2.css" rel="stylesheet" />
     <link rel="stylesheet"
